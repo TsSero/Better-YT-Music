@@ -1,0 +1,11 @@
+{
+  "name": "better-ytmusic-rpc",
+  "version": "1.0.0",
+  "main": "server.js",
+  "bin": "server.js",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "discord-rpc": "^4.0.1",
+    "express": "^4.18.2"
+  }
+}
