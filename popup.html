@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Better YT Music</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-wrapper">
+    <div class="popup-header">
+      <div class="logo-row">
+        <img src="icons/icon128.png" alt="Better YT Music" class="brand-logo" />
+        <button
+          type="button"
+          id="open-settings-btn"
+          class="settings-gear-btn"
+          aria-label="Ayarlar"
+          title="Ayarlar"
+        >
+          <svg class="gear-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="brand-title">BETTER YT MUSIC</div>
+    </div>
+
+    <!-- ANA MENÜ GÖRÜNÜMÜ -->
+    <div id="main-view" class="main-view">
+      <div class="tab-bar" role="tablist" aria-label="Ayar Sekmeleri">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="design">
+          Dizayn
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="discord">
+          Discord
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="together">
+          Birlikte
+        </button>
+      </div>
+
+      <div class="tab-panels">
+        <!-- DİZAYN SEKMESİ -->
+        <div class="tab-panel is-active" data-panel="design" role="tabpanel">
+          <div class="rows">
+            <div class="row">
+              <span class="row-label">IS Dizaynı</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-theme" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row dependent-row">
+              <span class="row-label">Keşfet'i Gizle</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-explore" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row dependent-row">
+              <span class="row-label">Kitaplığı Gizle</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-library" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row dependent-row">
+              <span class="row-label">Filtre Sekmelerini Gizle</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-chips" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row dependent-row">
+              <span class="row-label">Söz / Mini Oynatıcı</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-focus-player" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row dependent-row">
+              <span class="row-label">Renk Modu</span>
+              <div class="color-mode-group">
+                <button
+                  type="button"
+                  id="custom-color-trigger"
+                  class="custom-color-chip hidden"
+                  aria-expanded="false"
+                  title="Özel Renk Seç"
+                  aria-label="Özel Renk Seç"
+                >
+                  <span id="custom-color-swatch" class="custom-color-chip-swatch"></span>
+                </button>
+
+                <div class="custom-select" data-target="colorMode">
+                  <button type="button" class="custom-select-trigger" aria-expanded="false">
+                    <span class="custom-select-value">Orijinal</span>
+                    <span class="custom-select-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="custom-select-menu">
+                    <div class="custom-select-option is-selected" data-value="original">Orijinal</div>
+                    <div class="custom-select-option" data-value="is_theme">IS Dizaynı</div>
+                    <div class="custom-select-option" data-value="custom">Özel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- KOMPAKT ÖZEL RENK PANELİ -->
+            <div id="custom-color-panel" class="custom-color-panel hidden" role="dialog" aria-label="Özel Renk Seçici">
+              <div class="color-picker-left">
+                <div class="hex-copy-row">
+                  <input
+                    type="text"
+                    id="hex-text-input"
+                    class="hex-text-input"
+                    value="#7C2DFF"
+                    maxlength="7"
+                    spellcheck="false"
+                    autocomplete="off"
+                    aria-label="HEX Renk Kodu"
+                  />
+                  <button
+                    type="button"
+                    id="copy-hex-btn"
+                    class="copy-hex-btn"
+                    title="Kopyala"
+                    aria-label="Kopyala"
+                  >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <button type="button" id="apply-custom-color-btn" class="apply-color-btn">
+                  Uygula
+                </button>
+              </div>
+
+              <div class="color-picker-right">
+                <div id="sv-surface" class="sv-surface" tabindex="0" aria-label="Ton ve Parlaklık">
+                  <div id="sv-thumb" class="sv-thumb"></div>
+                </div>
+
+                <div id="hue-bar" class="hue-bar" tabindex="0" aria-label="Renk Tonu">
+                  <div id="hue-thumb" class="hue-thumb"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DİSCORD SEKMESİ -->
+        <div class="tab-panel hidden" data-panel="discord" role="tabpanel">
+          <div class="rows">
+            <div class="row">
+              <div class="rpc-left">
+                <span class="row-label">Discord RPC</span>
+                <span id="rpc-status-badge" class="status-badge status-off">Kapalı</span>
+                <button
+                  type="button"
+                  id="rpc-expand-btn"
+                  class="rpc-expand-btn hidden"
+                  aria-expanded="false"
+                  aria-label="Detaylar"
+                  title="Detaylar"
+                >
+                  <span class="rpc-expand-chevron" aria-hidden="true"></span>
+                </button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-discord-rpc" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="rpc-consent-box" class="rpc-box hidden">
+              <p class="rpc-info">
+                Yalnızca YouTube Music'te çalan şarkı bilgisi izninizle yerel köprüye (<code>127.0.0.1:3033</code>) iletilir. Hiçbir işlem izinsiz yapılmaz.
+              </p>
+              <div class="rpc-actions">
+                <button type="button" id="download-bridge-btn" class="btn">Köprü Dosyasını İndir</button>
+                <button type="button" id="check-bridge-btn" class="btn">Bağlantıyı Kontrol Et</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BİRLİKTE SEKMESİ -->
+        <div class="tab-panel hidden" data-panel="together" role="tabpanel">
+          <div class="rows">
+            <div class="row">
+              <div class="rpc-left">
+                <span class="row-label" id="lbl-together-mode">Birlikte Dinle</span>
+                <span id="together-status-badge" class="status-badge status-off">Kapalı</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-together-mode" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="row together-dependent-row">
+              <span class="row-label" id="lbl-together-auto-play">Oto Eşitle</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-together-auto-sync" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div id="together-room-box" class="rpc-box">
+              <div class="together-room-head">
+                <span class="together-room-status" id="together-room-status">Oda bekleniyor</span>
+              </div>
+              <p class="rpc-info" id="together-room-info">
+                Aynı odadaki kişilerle şarkı ve oynatma durumunu eşitlemek için oda kodu oluşturun veya katılın.
+              </p>
+              <div class="together-room-bar">
+                <input
+                  type="text"
+                  id="together-room-input"
+                  class="together-room-input"
+                  placeholder="ODA-KODU"
+                  maxlength="16"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <button type="button" id="together-copy-btn" class="btn together-mini-btn">Kopyala</button>
+              </div>
+              <div class="rpc-actions">
+                <button type="button" id="together-create-btn" class="btn">Oda Oluştur</button>
+                <button type="button" id="together-join-btn" class="btn">Odaya Katıl</button>
+              </div>
+              <div id="together-history-box" class="together-history-box hidden">
+                <span class="together-history-title" id="lbl-together-history">Geçmiş Odalar</span>
+                <div id="together-history-list" class="together-history-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AYARLAR MENÜSÜ GÖRÜNÜMÜ -->
+    <div id="settings-view" class="settings-view hidden">
+      <div class="settings-top">
+        <button type="button" id="back-to-main-btn" class="back-btn">
+          <span class="back-chevron" aria-hidden="true"></span>
+          <span id="back-btn-label">Geri</span>
+        </button>
+        <div id="settings-subtabs" class="settings-subtabs" role="tablist">
+          <button type="button" class="settings-subtab-btn is-active" data-subtab="general" role="tab" aria-selected="true">Genel</button>
+          <button type="button" class="settings-subtab-btn" data-subtab="features" role="tab" aria-selected="false">Özellikler</button>
+        </div>
+      </div>
+
+      <div id="settings-subpanel-general" class="settings-subpanel">
+        <div class="rows settings-rows">
+          <div class="row">
+            <span class="row-label" id="settings-lang-label">Dil</span>
+            <div class="custom-select settings-lang-select" data-target="lang">
+              <button type="button" class="custom-select-trigger" aria-expanded="false">
+                <span class="custom-select-value">TR</span>
+                <span class="custom-select-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="custom-select-menu">
+                <div class="custom-select-option is-selected" data-value="tr">TR</div>
+                <div class="custom-select-option" data-value="en">EN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <span class="row-label" id="settings-reset-label">Ayarları Sıfırla</span>
+            <button type="button" id="reset-settings-btn" class="btn settings-action-btn">Sıfırla</button>
+          </div>
+
+          <div class="settings-meta-box">
+            <div class="settings-meta-top">
+              <span id="settings-version-label" class="settings-meta-title">Sürüm</span>
+              <span id="settings-version-value" class="settings-version-pill">v2.5.0</span>
+            </div>
+            <div class="settings-link-actions">
+              <button type="button" id="open-github-btn" class="btn settings-link-btn">GitHub</button>
+              <button type="button" id="report-issue-btn" class="btn settings-link-btn">Hata Bildir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-subpanel-features" class="settings-subpanel hidden">
+        <div id="settings-features-list" class="settings-features-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
